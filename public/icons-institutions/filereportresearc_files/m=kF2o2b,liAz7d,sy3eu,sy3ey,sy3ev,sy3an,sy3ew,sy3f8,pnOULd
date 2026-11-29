@@ -1,0 +1,27 @@
+//# allFunctionsCalledOnLoad
+loaded_h_0(function(_){var window=this;
+_.v("kF2o2b");
+_.lg(_.G_a,class extends _.Ro{constructor(){super();this.ka=_.dR({EEa:""})}updateMagiStateParams(a){this.ka.value=a}vPc(a){this.ka.subscribe(b=>{a.Edd(b)})}});
+_.w();
+_.v("liAz7d");
+_.czs=new _.fg(_.H_a);
+_.w();
+_.Osh=!!(_.Ji[95]>>29&1);_.Psh=!!(_.Ji[96]&1);_.Qsh=!!(_.Ji[96]&2);_.Rsh=!!(_.Ji[96]&4);_.Ssh=!!(_.Ji[96]&8);_.Tsh=!!(_.Ji[96]&16);_.Ush=!!(_.Ji[96]&32);_.Vsh=!!(_.Ji[96]&64);_.Wsh=!!(_.Ji[96]&128);_.Xsh=!!(_.Ji[96]&256);_.Ysh=!!(_.Ji[96]&2048);
+_.bth={LAe:"appbar",KSe:"ee",j7e:"mode",lWe:"fb",Ecf:"rhs",N3e:"lhs",Ggf:"sge",sBe:"atvcap",Zff:"stb",qgf:"dark",vnf:"uib",O9e:"osrp_st_tabs",eQe:"dthm",K5e:"mgq",fPe:"ctor",Rlf:"taw",lFe:"cq",kvd:"emb",jTe:"emb_cb",z0e:"imlt",eaf:"pff_map",tAe:"aic",Wjf:"ssp",O3e:"lb",Mmf:"tophf"};_.cth=Object.values(_.bth);
+_.Zsh=function(){return _.Pm("center_col")};
+var Q2g,O2g,P2g;
+_.R2g=function(){var a=_.Ti?_.Om("center_col"):_.Om("rcnt");if(a===null)return[];var b=new Set;for(var c of O2g){var d=Array.prototype.slice.call(a.querySelectorAll(c[0]),0);for(var e of d)if(c.length===2&&c[1]==="PARENT")d=e.parentElement,d!==null&&b.add(d);else if(c.length===2&&c[1]==="DESCENDANTS"){if(d=e.childNodes,d!==null)for(var f of d)b.add(f)}else b.add(e)}a=Array.from(b);b=[];for(c=0;c<a.length;c++){if(!(a[c]instanceof HTMLElement))continue;e=a[c];f=!0;d=e.getBoundingClientRect();if(e.offsetParent===
+null||d.width===0||d.height===0)f=!1;if(f)for(d=0;d<a.length;d++)if(c!==d&&_.bh(a[d],e)){f=!1;break}if(f)for(let g of P2g){if(g.length===2&&g[1]==="ANCESTORS")e.querySelector(g[0])!==null&&(f=!1);else if(g.length===2&&g[1]==="DESCENDANTS")for(d=e.parentElement;d;){if(d.matches(g[0])){f=!1;break}d=d.parentElement}else if(g.length===2&&g[1]==="PARENT"){if(d=e.childNodes,d!==null)for(let h of d)if(h.matches(g[0])){f=!1;break}}else if(e.matches(g[0])){f=!1;break}if(!f)break}f&&b.push(e)}return Q2g(b)};
+Q2g=function(a){var b=[..._.Rm("*")];return a.sort((c,d)=>b.indexOf(c)-b.indexOf(d))};
+O2g=[["#rso > div:not(.ULSxyf):not([jsname='TlEBqd']):not(.MjjYud):not(.hlcw0c)[class]"],["#rso div.ULSxyf:not(:only-of-type):not(:last-of-type)"],["#rso div.MjjYud:not(:only-of-type):not(:last-of-type):not(:has(div.grvXqb))"],["#rso div.hlcw0c:not(:only-of-type):not(:last-of-type)"],["#rso div.ULSxyf:not(:only-of-type):last-of-type:not(:nth-of-type(2))"],["#rso div.MjjYud:not(:only-of-type):last-of-type:not(:nth-of-type(2)):not(:has(div.grvXqb))"],["#rso div.hlcw0c:not(:only-of-type):last-of-type:not(:nth-of-type(2))"],
+["#bres"],["[jsname='xQjRM']"],[".g-blk"],["[jsname='GDPwke'] div.MjjYud"],[".e6hL7d","DESCENDANTS"],[".kkCXT"],[".cu-container"],["#tvcap"],["#bottomads"],["[jsname='Ypkwb']"],[".yCYahc"],["#rhs .pCnXsf"]];P2g=[];
+_.$sh=function(){return _.vIa("rcnt")};_.ath=function(){return _.$sh()||_.Zsh()};
+var Muh,Kuh;_.Luh=function(){return document.querySelector("[jsname=xcvsnc]")?document.querySelector("[jsname=xcvsnc]"):_.I8a?document.querySelector("[data-st-tgt=fb"):_.Om(Kuh)};_.Nuh=function(a,b){var c=_.Luh();c?Muh(c,a,b):_.$sh()&&_.Ka(_.Tm("rfiSsc"),d=>{Muh(d,a,b,!0)})};
+Muh=function(a,b,c,d=!1){a=_.Rm("A",a);for(let f of a){if(d&&(f.classList.contains("zItAnd")&&!f.classList.contains("FOU1zf")||f.classList.contains("nPDzT")&&!f.classList.contains("LatpMc")))break;if(a=f.getAttribute("href"))if(a.startsWith("/url")&&b==="q"){var e=_.hd(a,"q");if(!e)continue;e=_.kd(e,b,c);f.setAttribute("href",_.kd(a,"q",e))}else f.setAttribute("href",_.kd(a,b,c))}};Kuh=_.$sh()?"pTwnEc":"hdtb-sc";
+_.v("pnOULd");
+_.lg(_.I_a,class extends _.Ro{static Qa(){return{service:{navigation:_.KB,hab:_.czs}}}constructor(a){super();this.Yb=a.service.navigation;this.hab=a.service.hab}updateLinks(a){_.Nuh("q",a)}navigateTo(a,b=!1){this.Yb.navigateTo(a,b)}hideMobileModeSelector(){if(!_.$sh()){var a=_.Luh();a&&(a.style.display="none")}}showMobileModeSelector(){if(!_.$sh()){var a=_.Luh();a&&(a.style.display="")}}updateSrpSuggestionGroup(){}updateMagiStateParams(a){this.hab.updateMagiStateParams({EEa:a})}fetch(a,b){return _.DNc(a,
+{urlParams:b})}});
+
+_.w();
+});
+// Google Inc.
