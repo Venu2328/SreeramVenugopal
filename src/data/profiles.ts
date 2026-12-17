@@ -9,7 +9,7 @@
 export type Profile = { name: string; href: string; group: 'Professional' | 'Writing' | 'Social' };
 
 export const profiles: Profile[] = [
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/sreeram-venugopal-701531376', group: 'Professional' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/sreeramvenugopal/', group: 'Professional' },
   { name: 'ORCID', href: 'https://orcid.org/0009-0009-2916-7633', group: 'Professional' },
   { name: 'GitHub', href: 'https://github.com/Venu2328', group: 'Professional' },
   { name: 'GitLab', href: 'https://gitlab.com/Venu2328', group: 'Professional' },

@@ -1,12 +1,12 @@
 {
-  "name": "Sreeram Venugopal \u2014 Founder, Author & Researcher at SciPhyLabs",
+  "name": "Sreeram Venugopal — Author, Founder & CEO, Cryptography Researcher",
   "short_name": "Sreeram Venugopal",
-  "description": "Founder, author and researcher at SciPhyLabs \u2014 an interactive physics platform with 400+ simulations for students preparing for JEE, NEET, AP, SAT and CUET. Active keynote speaker and debater, based in Puducherry, India.",
+  "description": "CS and Physics author, Developer and CEO of Neukee, cryptography researcher and keynote speaker.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f4f0e6",
-  "theme_color": "#f4f0e6",
+  "background_color": "#ffffff",
+  "theme_color": "#980000",
   "orientation": "portrait-primary",
   "icons": [
     {

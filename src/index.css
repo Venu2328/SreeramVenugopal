@@ -1,550 +1,147 @@
 @import "tailwindcss";
 
 /*
- * ─────────────────────────────────────────────────────────────────────────
- *  SREERAM VENUGOPAL — the broadsheet
- *
- *  A printed newspaper, not a website pretending to be one. Cream newsprint
- *  ground, warm near-black ink, and Claude orange as the only colour on the
- *  page — used the way a paper uses spot colour, sparingly enough that it
- *  still means something when it appears.
- *
- *  Structure comes from rules, not boxes: hairlines between columns, heavy
- *  double rules under the masthead, and hard 90° corners everywhere. Nothing
- *  on this page has a border radius except the interest chips, and nothing
- *  floats on a blurred shadow except the certificate clippings, which are
- *  meant to read as physical paper pinned to the page.
- *
- *  Playfair Display does the shouting. Its didone contrast — hairline serifs
- *  against heavy stems — is the single thing that makes a screen read as
- *  print. Inter reads, JetBrains Mono behaves like a dateline stamp.
- * ─────────────────────────────────────────────────────────────────────────
+ * The look of sites.google.com/view/sreeramvenugopal: a deep red bar, white and
+ * grey bands, Roboto Serif, square red buttons and black social circles.
  */
-
-@theme {
-  --font-display: "Playfair Display", ui-serif, Georgia, serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  /* The blackletter a masthead is cut in. Used on one word, deliberately: a
-     whole page of it is a costume, one word of it is a nameplate. */
-  --font-black-letter: "UnifrakturMaguntia", "Playfair Display", ui-serif, serif;
-
-  --color-paper: #f4f0e6;        /* page ground — warm newsprint */
-  --color-paper-raised: #eae4d6; /* alternating band */
-  --color-paper-white: #fdfcf8;  /* clippings, photo mounts */
-
-  --color-ink: #1a1714;          /* headlines, body, heavy rules */
-  --color-ink-soft: #4a443b;     /* running body copy */
-  --color-muted: #8a8073;        /* datelines, captions, folios */
-
-  --color-rule: #d5cdbc;         /* column hairline */
-  --color-rule-strong: #b5a893;  /* emphasised hairline */
-
-  --color-orange: #d97757;       /* the single accent */
-  --color-orange-deep: #bf5c39;  /* hover / pressed */
-  --color-on-orange: #fffaf6;    /* text on orange */
-
-  --color-slab: #26221c;         /* inverted bands */
-  --color-slab-deep: #1a1714;    /* footer */
-  --color-on-slab: #f4f0e6;      /* text on slab */
+:root {
+  --red: #980000;
+  --red-dark: #6f0000;
+  --grey: #f2f2f2;
+  --line: #dcdcdc;
+  --ink: #111111;
+  --muted: #5f5f5f;
+  --serif: 'Roboto Serif', Georgia, serif;
+  --sans: 'Roboto', system-ui, sans-serif;
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
-    overflow-x: hidden;
-    color-scheme: light;
-    background: var(--color-paper);
-  }
-
-  body {
-    @apply bg-paper text-ink font-sans;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
-    min-width: 320px;
-    padding-left: env(safe-area-inset-left);
-    padding-right: env(safe-area-inset-right);
-  }
-
-  ::selection {
-    background: var(--color-orange);
-    color: var(--color-on-orange);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-orange);
-    outline-offset: 3px;
-    border-radius: 0;
-  }
-
-  img, svg { max-width: 100%; height: auto; }
-  section, main { min-width: 0; }
-  a, button { -webkit-tap-highlight-color: transparent; }
-
-  h1, h2, h3 { text-wrap: balance; }
-  p { text-wrap: pretty; }
+  html { scroll-behavior: smooth; color-scheme: light; background: #fff; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { min-width: 320px; color: var(--ink); font-family: var(--serif); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  h1, h2 { color: var(--red); font-weight: 400; line-height: 1.2; text-wrap: balance; }
+  h1 { font-size: clamp(2rem, 5vw, 2.75rem); margin-bottom: 1rem; }
+  h2 { font-size: clamp(1.6rem, 3.5vw, 2rem); margin-bottom: 1rem; }
+  h3 { font-size: 1.125rem; font-weight: 500; line-height: 1.35; }
+  p { margin-bottom: 0.875rem; text-wrap: pretty; }
+  a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: var(--red-dark); }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  img { max-width: 100%; height: auto; }
+  iframe { display: block; border: 0; }
 }
 
-@layer utilities {
-  /* ── Type ─────────────────────────────────────────────────────────── */
+@layer components {
+  .wrap { width: min(1076px, 100% - 2.5rem); margin-inline: auto; }
+  .muted { color: var(--muted); font-size: 0.9rem; }
 
-  /* The masthead and every headline. Tight, because newspaper headlines are
-     set to fill their measure rather than to breathe. */
-  .headline {
-    font-family: var(--font-display);
-    font-weight: 900;
-    letter-spacing: -0.021em;
-    line-height: 0.98;
+  .skip-link { position: absolute; left: 0.5rem; top: -4rem; z-index: 50; background: #fff; padding: 0.5rem 1rem; }
+  .skip-link:focus { top: 0.5rem; }
+
+  /* Bar */
+  .bar { position: sticky; top: 0; z-index: 20; background: var(--red); font-family: var(--sans); }
+  .bar a { color: #fff; text-decoration: none; }
+  .bar :focus-visible { outline-color: #fff; }
+  .bar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1.5rem; padding-block: 0.6rem; }
+  .brand { display: flex; align-items: center; gap: 0.75rem; font-size: 1.25rem; }
+  .brand img { width: 40px; height: 40px; border-radius: 50%; }
+  .bar ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  .bar li a { display: inline-block; padding-block: 0.4rem; border-bottom: 2px solid transparent; }
+  .bar li a:hover, .bar li a[aria-current] { border-bottom-color: #fff; }
+
+  /* Bands */
+  .band { padding-block: clamp(2.5rem, 6vw, 4.5rem); scroll-margin-top: 3.75rem; }
+  .band-grey { background: var(--grey); }
+  .split { display: grid; gap: 2rem; align-items: center; }
+  .art { width: 100%; }
+  .prose { max-width: 40rem; margin-inline: auto; }
+
+  .button { display: inline-block; background: var(--red); color: #fff; font-family: var(--sans); text-decoration: none; padding: 0.6rem 1.5rem; border-radius: 4px; }
+  .button:hover { background: var(--red-dark); color: #fff; }
+
+  /* Hero */
+  .roles { font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.5; margin-bottom: 1.5rem; }
+  .intro { color: var(--red); margin-bottom: 1.5rem; }
+  .intro li { display: grid; grid-template-columns: 2rem 1fr; margin-bottom: 0.5rem; }
+  .circles { display: flex; gap: 0.75rem; }
+  .circles a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #000; color: #fff; }
+  .circles a:hover { background: var(--red); color: #fff; }
+
+  /* Ventures */
+  .venture + .venture { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+  .venture h2 { margin-bottom: 0; }
+  .role { font-weight: 500; }
+  .lede { color: var(--red); font-size: 1.15rem; }
+
+  .pair { display: grid; gap: 2rem; }
+  .pair > div { border-top: 3px solid var(--red); padding-top: 1rem; }
+
+  .video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .poster { position: relative; display: block; overflow: hidden; cursor: pointer; }
+  .poster img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .poster span { position: absolute; inset: auto auto 1rem 1rem; background: var(--red); color: #fff; font-family: var(--sans); padding: 0.5rem 1.5rem; border-radius: 4px; }
+
+  /* Achievements */
+  .achievements { display: grid; column-gap: 3rem; }
+  .achievements li { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+  .achievements img { width: 4rem; height: 4rem; object-fit: contain; background: #fff; padding: 0.625rem; border: 1px solid var(--line); border-radius: 8px; }
+  .achievements p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.95rem; }
+  .achievements .proof { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  .achievements a { font-size: 0.9rem; }
+
+  /* GitHub */
+  .snake { display: block; width: 100%; margin-block: 1.5rem; }
+  .repos { margin-bottom: 2rem; }
+  .repos li { display: grid; gap: 0 1.5rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+  .repos p { margin: 0; }
+
+  /* Social */
+  .social-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+  .social-head h1 { margin: 0; }
+  .clips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+  .clip-wide { grid-column: 1 / -1; }
+  .reel { width: 100%; aspect-ratio: 9 / 16; background: #000; }
+  figcaption { margin-top: 0.5rem; line-height: 1.4; }
+  figcaption span { display: block; }
+  .feed { display: grid; gap: 1.5rem; align-items: start; }
+  .insta { width: 100%; max-width: 400px; height: 30rem; background: #fff; }
+  .quote { background: #fff; border-top: 3px solid var(--red); padding: 1.5rem; }
+  .quote p:first-child { color: var(--red); font-size: 1.35rem; line-height: 1.35; }
+  .essays li { margin-bottom: 1.5rem; line-height: 1.4; }
+  .essays img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; margin-bottom: 0.5rem; }
+  .essays span { display: block; }
+
+  /* Footer */
+  .foot { scroll-margin-top: 3.75rem; border-top: 1px solid var(--line); padding-top: 2.5rem; }
+  .foot-links > p { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+  .foot-links ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-family: var(--sans); font-size: 0.95rem; }
+  .foot-art { position: relative; width: min(1232px, 100% - 1rem); margin: 1.5rem auto 0; padding-bottom: 0.5rem; container-type: inline-size; }
+  .foot-art img { display: block; width: 100%; }
+  .foot-art p {
+    position: absolute; left: 4.33%; top: 88%; margin: 0;
+    color: #a3acbc; font-family: 'Jost', var(--sans); font-weight: 500;
+    font-size: clamp(6px, 1.125cqw, 14px); letter-spacing: 0.3em; line-height: 1; white-space: nowrap;
   }
 
-  .headline-tight { line-height: 0.9; }
-
-  /* Deck / standfirst — the line under a headline, always italic in print. */
-  .deck {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-style: italic;
-    line-height: 1.32;
+  @media (max-width: 639px) {
+    .brand { font-size: 1.05rem; }
+    .brand img { width: 32px; height: 32px; }
+    .bar nav { width: 100%; }
+    .bar ul { flex-wrap: nowrap; justify-content: space-between; gap: 0; font-size: 0.875rem; }
+    .band, .foot { scroll-margin-top: 5.5rem; }
+    .art { max-height: 16rem; object-fit: cover; object-position: 50% 82%; }
   }
 
-  /* Anything that behaves like a dateline: kickers, folios, stats, stamps. */
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.17em;
-    font-size: 0.6875rem;
+  @media (min-width: 640px) {
+    .clips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .clip-wide { grid-column: span 2; }
+    .pair { grid-template-columns: 1fr 1fr; }
+    .repos li { grid-template-columns: 14rem 1fr 6rem; }
   }
-
-  .mono {
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Body copy set in true newspaper columns. Hyphenation matters here —
-     a justified column without it opens rivers of white space. */
-  .column-copy {
-    hyphens: auto;
-    -webkit-hyphens: auto;
-  }
-
-  /* The opening capital of the lead story. Floated three lines deep, the way
-     a paper actually sets one, rather than merely enlarged. */
-  .dropcap::first-letter {
-    font-family: var(--font-display);
-    font-weight: 900;
-    float: left;
-    font-size: 3.6em;
-    line-height: 0.82;
-    padding-right: 0.07em;
-    padding-top: 0.04em;
-    color: var(--color-orange);
-  }
-
-  /* ── Structure ────────────────────────────────────────────────────── */
-
-  .shell {
-    /*
-     * `width: 100%` is load-bearing, not tidiness.
-     *
-     * The supplements are flex columns so their content can be centred in a
-     * full screen. A flex item with auto margins in the cross axis is exempt
-     * from `align-items: stretch` — so `margin-inline: auto` quietly stopped
-     * this filling its parent, and it fell back to sizing on content, capped
-     * at its own max-width. On a 390px phone that produced a 1280px shell,
-     * which `overflow-x: hidden` then clipped: the whole mobile layout was
-     * being cut off rather than laid out.
-     *
-     * A definite width restores the stretch; max-width still caps it and the
-     * auto margins still centre it on wide screens.
-     */
-    width: 100%;
-    max-width: 1280px;
-    margin-inline: auto;
-    padding-inline: 1.25rem;
-  }
-  @media (min-width: 640px) { .shell { padding-inline: 2rem; } }
-
-  /* The classic masthead rule: one heavy line, a gap, one hairline. */
-  .rule-double {
-    border-top: 3px solid var(--color-ink);
-    border-bottom: 1px solid var(--color-ink);
-    height: 5px;
-  }
-
-  .rule-heavy { border-top: 2px solid var(--color-ink); }
-  .rule-hair { border-top: 1px solid var(--color-rule); }
-
-  /* Vertical hairlines that separate columns of type, suppressed at the
-     wrap point where columns stack and a vertical rule would be nonsense. */
-  .col-rule > * + * { border-top: 1px solid var(--color-rule); padding-top: 2rem; margin-top: 2rem; }
-  @media (min-width: 1024px) {
-    .col-rule > * + * {
-      border-top: 0; padding-top: 0; margin-top: 0;
-      border-left: 1px solid var(--color-rule);
-      padding-left: 2.5rem;
-    }
-  }
-
-  /* ── Print texture ────────────────────────────────────────────────── */
-
-  /* A halftone dot screen. Laid over photographs at low opacity so they read
-     as something that went through a press rather than an image file. */
-  .halftone {
-    background-image: radial-gradient(var(--color-ink) 0.9px, transparent 1px);
-    background-size: 3.5px 3.5px;
-  }
-
-  /* Paper pinned to paper. The only real shadow on the site. */
-  .clipping {
-    background: var(--color-paper-white);
-    box-shadow:
-      0 1px 2px rgb(26 23 20 / 0.08),
-      0 8px 20px -10px rgb(26 23 20 / 0.22);
-  }
-
-  /*
-   * The blackletter a nameplate is cut in. Two classes, because the paper wants
-   * it both ways: the masthead stands upright the way a masthead does, and the
-   * one word on the EdTech page leans.
-   *
-   * Capital and lower case, never full caps. Blackletter capitals are
-   * ornamental forms meant to open a word, and eight of them in a row stop
-   * being a word at all; every masthead actually set this way does the same.
-   *
-   * It is given back the letter-spacing the display face has taken away — a
-   * Fraktur set tight is a Fraktur you cannot read.
-   */
-  .gothic {
-    font-family: var(--font-black-letter);
-    font-weight: 400;
-    letter-spacing: 0.015em;
-    line-height: 0.95;
-  }
-
-  /* The lean is a skew rather than an italic, because this face has no italic
-     cut and the browser would otherwise invent one. */
-  .gothic-lean {
-    display: inline-block;
-    transform: skewX(-7deg);
-  }
-
-  /* ── Marks, as a press prints them ────────────────────────────────── */
-
-  /*
-   * A newspaper has one ink. Brand artwork arrives in seven different palettes,
-   * and a row of full-colour logos is the single thing that gives a printed
-   * page away as a web page. Anything that is a mark rather than a photograph
-   * goes through this: knocked to grey, then pushed for contrast so a mid-tone
-   * logo still reads as ink on paper rather than as a smudge.
-   *
-   * A filter, not a pre-made greyscale file. The artwork on disk stays the
-   * artwork the institution issued, and nothing is baked in that cannot be
-   * undone by deleting one class.
-   */
-  .press-mark {
-    /* Not a desaturation. A photograph that has been through a press has true
-       blacks and clean whites, which is a tonal range and not an absence of
-       colour — so the grey is stretched back out afterwards, in the same
-       register the portraits on this site are set in. */
-    filter: grayscale(1) contrast(1.32) brightness(1.04);
-  }
-
-  /* ── The drawn layer ──────────────────────────────────────────────── */
-
-  /*
-   * The sketches that stand behind the sections. Ink on paper and nothing else:
-   * no fill, no grey, no colour — the whole figure is line, the way a staff
-   * artist drew one for a page that could only be printed in black.
-   *
-   * They are decoration in the strict sense. Nothing here is announced, nothing
-   * is reachable, and nothing moves under a pointer.
-   */
-  .sketch {
-    position: absolute;
-    pointer-events: none;
-    color: var(--color-ink);
-  }
-
-  .sketch svg {
-    width: 100%;
-    height: auto;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  /*
-   * A shape that is solid rather than open. Drawn in the paper's own colour, so
-   * it covers whatever is behind it and nothing else — which is how a sheet
-   * thrown on a pile hides the one underneath, and how the front row of a hall
-   * hides the row behind it. Without this the figures are a tangle of lines
-   * with no front and no back.
-   */
-  .sketch svg .solid { fill: var(--color-paper); }
-
-  /*
-   * A belt of marks drifting one way for ever, behind everything. Slower and
-   * longer than the tickers, because this one is scenery rather than a strip
-   * being read — and untouchable, so it never stops.
-   */
-  .drift {
-    display: flex;
-    width: max-content;
-    animation: marquee 64s linear infinite;
-  }
-  .drift-slow { animation-duration: 96s; }
-  .drift-fast { animation-duration: 48s; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .drift { animation: none; }
-  }
-
-  /* ── The typed column ─────────────────────────────────────────────── */
-
-  /*
-   * The caret, drawn as the right-hand border of the last character typed and
-   * then pulled back by its own width so it occupies no space at all. A caret
-   * that took space would reflow the untyped characters standing invisibly to
-   * its right, and the paragraph would change height on every keystroke.
-   */
-  .press-caret {
-    border-right: 0.09em solid var(--color-orange);
-    margin-right: -0.09em;
-    animation: caret 1.1s step-end infinite;
-  }
-
-  @keyframes caret {
-    0%, 100% { border-right-color: var(--color-orange); }
-    50%      { border-right-color: transparent; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .press-caret { animation: none; }
-  }
-
-  /* ── Controls ─────────────────────────────────────────────────────── */
-
-  /* Hard-edged and black, the way a newspaper sets a call to action. */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: 0.6875rem;
-    text-transform: uppercase;
-    letter-spacing: 0.17em;
-    padding: 0.95rem 1.6rem;
-    border: 1px solid var(--color-ink);
-    color: var(--color-ink);
-    background: transparent;
-    border-radius: 0;
-    transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.3s, color 0.3s;
-  }
-  .btn:hover {
-    background: var(--color-ink);
-    color: var(--color-paper);
-  }
-
-  .btn-solid {
-    background: var(--color-ink);
-    border-color: var(--color-ink);
-    color: var(--color-paper);
-  }
-  .btn-solid:hover {
-    background: var(--color-orange);
-    border-color: var(--color-orange);
-    color: var(--color-on-orange);
-  }
-
-  .btn-orange {
-    background: var(--color-orange);
-    border-color: var(--color-orange);
-    color: var(--color-on-orange);
-  }
-  .btn-orange:hover {
-    background: var(--color-orange-deep);
-    border-color: var(--color-orange-deep);
-    color: var(--color-on-orange);
-  }
-
-  /* On a dark slab the ghost button inverts. */
-  .btn-invert { border-color: var(--color-on-slab); color: var(--color-on-slab); }
-  .btn-invert:hover { background: var(--color-on-slab); color: var(--color-slab); }
-
-  /* Link with an orange rule that draws in from the left. */
-  .link-draw {
-    background-image: linear-gradient(var(--color-orange), var(--color-orange));
-    background-repeat: no-repeat;
-    background-position: 0 100%;
-    background-size: 0% 1px;
-    transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    padding-bottom: 2px;
-  }
-  .link-draw:hover { background-size: 100% 1px; }
-
-  /* Interest chips — the one rounded thing on the page, because they are
-     labels rather than structure. */
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.13em;
-    padding: 0.4rem 0.7rem;
-    border: 1px solid var(--color-rule-strong);
-    color: var(--color-ink-soft);
-    transition: border-color 0.25s, color 0.25s;
-  }
-  .chip:hover { border-color: var(--color-orange); color: var(--color-orange); }
-
-  /* ── Running strip ────────────────────────────────────────────────── */
-
-  /*
-   * The marquee is one track holding the words twice over, slid left by exactly
-   * half its width. At the moment the first copy finishes leaving, the second
-   * copy is sitting precisely where the first began, so the reset is invisible
-   * and the loop has no seam.
-   *
-   * It pauses on hover — a line of moving type that cannot be stopped is
-   * unreadable — and reduced motion stops it outright, which leaves the words
-   * legible and stationary rather than hiding them.
-   */
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee 32s linear infinite;
-  }
-  .marquee:hover .marquee-track { animation-play-state: paused; }
-
-  /* The second strip runs the other way, so a pair of them read as two belts
-     turning against each other rather than as one thing repeated twice. */
-  .marquee-track-reverse {
-    display: flex;
-    width: max-content;
-    animation: marquee-reverse 32s linear infinite;
-  }
-  .marquee:hover .marquee-track-reverse { animation-play-state: paused; }
-
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
-  }
-
-  @keyframes marquee-reverse {
-    from { transform: translateX(-50%); }
-    to   { transform: translateX(0); }
-  }
-
-  /* The vertical equivalent, for a strip that runs down a page edge rather
-     than across it. Same trick: the content is laid down twice and slid by
-     exactly half its own height, so the loop resets on an identical frame. */
-  .reel-track {
-    display: flex;
-    flex-direction: column;
-    height: max-content;
-    animation: reel 60s linear infinite;
-  }
-  .marquee:hover .reel-track { animation-play-state: paused; }
-
-  @keyframes reel {
-    from { transform: translateY(0); }
-    to   { transform: translateY(-50%); }
-  }
-
-  /* Sprocket holes down both edges of the reel. Two repeating gradients, one
-     per edge, so the strip reads as film stock rather than as a list. */
-  .reel-perf {
-    background-image:
-      repeating-linear-gradient(
-        to bottom,
-        var(--color-ink) 0 14px,
-        transparent 14px 30px
-      );
-    background-size: 11px 100%;
-    background-repeat: repeat-y;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .marquee-track, .marquee-track-reverse, .reel-track { animation: none; }
-  }
-
-  .sr-only {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-  }
-}
-
-/*
- * Custom cursor.
- *
- * The class is put on <html> by script and never from here, so a browser whose
- * JavaScript did not run is never left without a pointer.
- *
- * It has to beat the `cursor-pointer`, `cursor-grab` and `cursor-zoom-in`
- * utilities scattered through the components — those are more specific than an
- * inherited value, and without this the native arrow would show through on
- * exactly the elements the custom cursor is meant to react to. Hence the
- * `!important`, which is scoped to a class that only exists when the custom
- * cursor is actually on screen.
- */
-html.cursor-custom,
-html.cursor-custom * {
-  cursor: none !important;
-}
-
-/* Except where the pointer's shape is information: a caret means editable. */
-html.cursor-custom :is(input, textarea, select, [contenteditable]) {
-  cursor: auto !important;
-}
-
-/*
- * The opening sequence locks scrolling from <html> rather than from the body.
- *
- * The masthead's mobile-menu effect writes `body.style.overflow` on mount and
- * clears it, which silently undid an inline lock set on the same property. Two
- * owners of one inline style is a race; a class on a different element is not.
- */
-html.press-run,
-html.press-run body {
-  overflow: hidden;
-}
-
-/* ── Chrome ───────────────────────────────────────────────────────────── */
-
-.skip-link {
-  position: absolute; top: -100px; left: 1rem; z-index: 100;
-  padding: 0.75rem 1.25rem;
-  background: var(--color-ink); color: var(--color-paper);
-  font-family: var(--font-mono); font-size: 0.75rem;
-  text-transform: uppercase; letter-spacing: 0.15em;
-  text-decoration: none; transition: top 0.2s ease;
-}
-.skip-link:focus { top: 1rem; }
-
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: var(--color-paper); }
-::-webkit-scrollbar-thumb {
-  background: var(--color-rule-strong);
-  border: 3px solid var(--color-paper);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover { background: var(--color-orange); }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  @media (min-width: 800px) {
+    .split { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 3.5rem; }
+    .split-video { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .achievements { grid-template-columns: 1fr 1fr; }
+    .feed { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 }

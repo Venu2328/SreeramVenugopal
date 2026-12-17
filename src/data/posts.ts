@@ -18,11 +18,14 @@ export type Post = {
   head: string;
   /** What it argues, in one line. */
   note: string;
+  /** Instagram no longer serves this one, so print the words without a frame. */
+  unavailable?: boolean;
 };
 
 export const posts: Post[] = [
   {
     id: 'DeFj3iCEy5e',
+    unavailable: true,
     byline: '@venuuu7_ with @sciphylabs',
     head: 'You were never bad at physics. You just never saw it move.',
     note: 'A note from the founder — on why the subject loses people before it ever gets a chance to.',
