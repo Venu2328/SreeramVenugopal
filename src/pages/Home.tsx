@@ -1,4 +1,5 @@
 import { Clip } from '../components/Clip';
+import { VentureCard } from '../components/VentureCard';
 import { Band, Footer, Header, SocialCircles } from '../components/Layout';
 import { achievements, books, intro, name, roles, ventures } from '../data/content';
 import { github } from '../data/github';
@@ -42,6 +43,12 @@ export const Home = () => {
         </Band>
 
         <Band id="ventures" grey>
+          {ventures.map((v) => (
+            <VentureCard key={v.name} v={v} />
+          ))}
+        </Band>
+
+        <Band id="research">
           <div className="split">
             <img
               className="art"
@@ -52,37 +59,21 @@ export const Home = () => {
               loading="lazy"
             />
             <div>
-              {ventures.map((v) => (
-                <article key={v.name} className="venture">
-                  <h2>{v.name}</h2>
-                  <p className="role">{v.role}</p>
-                  <p className="lede">{v.line}</p>
-                  <p>{v.body}</p>
-                  <a className="button" href={v.href} target="_blank" rel="noopener noreferrer">
-                    {v.link}
-                  </a>
-                </article>
-              ))}
+              <h2>Cryptography and LLM watermarking</h2>
+              <p>
+                I am a researcher with a team at IIT Kanpur, working on cryptography and on
+                watermarking for large language models.
+              </p>
+              <p>
+                A watermark hides a statistical signal in what a model writes, so that its origin can
+                be checked later. The questions I care about are trust, provenance and security.
+              </p>
+              <p>
+                <a href="https://orcid.org/0009-0009-2916-7633" target="_blank" rel="me noopener noreferrer">
+                  ORCID 0009-0009-2916-7633
+                </a>
+              </p>
             </div>
-          </div>
-        </Band>
-
-        <Band id="research">
-          <div className="prose">
-            <h2>Cryptography and LLM watermarking</h2>
-            <p>
-              I am a researcher with a team at IIT Kanpur, working on cryptography and on
-              watermarking for large language models.
-            </p>
-            <p>
-              A watermark hides a statistical signal in what a model writes, so that its origin can
-              be checked later. The questions I care about are trust, provenance and security.
-            </p>
-            <p>
-              <a href="https://orcid.org/0009-0009-2916-7633" target="_blank" rel="me noopener noreferrer">
-                ORCID 0009-0009-2916-7633
-              </a>
-            </p>
           </div>
         </Band>
 

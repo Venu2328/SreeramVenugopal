@@ -60,3 +60,6 @@ No commit, no deploy. Phone numbers are not published.
   that's beyond you", set in the artwork with the full DM Serif Display fonts.
 - Achievements order: Stanford, Google, Microsoft, IIT Madras, Duke, Government
   of India, India STEM Foundation. Saylor certificates removed.
+- Neukee and SciPhyLabs are two poster cards after the GitHub profile artwork
+  (wave pattern, coral sun, turning line art, seal). The grass illustration sits
+  in the research section.

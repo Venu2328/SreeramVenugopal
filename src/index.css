@@ -54,7 +54,6 @@
   .band-grey { background: var(--grey); }
   .split { display: grid; gap: 2rem; align-items: center; }
   .art { width: 100%; }
-  .prose { max-width: 40rem; margin-inline: auto; }
 
   .button { display: inline-block; background: var(--red); color: #fff; font-family: var(--sans); text-decoration: none; padding: 0.6rem 1.5rem; border-radius: 4px; }
   .button:hover { background: var(--red-dark); color: #fff; }
@@ -67,11 +66,46 @@
   .circles a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #000; color: #fff; }
   .circles a:hover { background: var(--red); color: #fff; }
 
-  /* Ventures */
-  .venture + .venture { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
-  .venture h2 { margin-bottom: 0; }
-  .role { font-weight: 500; }
-  .lede { color: var(--red); font-size: 1.15rem; }
+  /* Ventures: poster cards after the GitHub profile artwork */
+  .feature {
+    --ground: #576484; --cream: #f9f6ef; --peach: #e9b6ae; --coral: #c97d6d;
+    position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 1.5rem; align-items: center;
+    padding: clamp(1.75rem, 5vw, 4rem); border-radius: 20px; background: var(--ground); color: var(--cream);
+    font-family: 'Jost', var(--sans); line-height: 1.6;
+  }
+  .feature + .feature { margin-top: 1.5rem; }
+  .feature-tangle { --ground: #2a2e39; }
+  .waves { position: absolute; inset: 0; z-index: -1; -webkit-mask-image: linear-gradient(100deg, transparent 45%, #000); mask-image: linear-gradient(100deg, transparent 45%, #000); }
+  .waves circle { fill: var(--ground); stroke: rgb(249 246 239 / 0.16); }
+  .kicker { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.8; }
+  .feature h2 { color: var(--cream); font-family: 'DM Serif Display', var(--serif); font-size: clamp(2.75rem, 8vw, 5.5rem); line-height: 1.05; margin: 0; }
+  .feature .tagline { color: var(--peach); font-family: 'DM Serif Display', var(--serif); font-style: italic; font-size: clamp(1.3rem, 2.8vw, 1.9rem); line-height: 1.25; }
+  .feature-copy > p:not(.tagline, .kicker) { max-width: 30rem; font-size: 1.05rem; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 0.6rem; margin: 0.75rem 0 0.4rem; padding: 0.8rem 1.6rem; border-radius: 999px;
+    background: #f3ede4; color: #2a2e39; box-shadow: 4px 6px 0 var(--coral); text-decoration: none;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  }
+  .pill:hover { color: var(--red); transform: translate(2px, 3px); box-shadow: 2px 3px 0 var(--coral); }
+  .feature :focus-visible { outline-color: var(--cream); }
+  .feature-art svg { display: block; width: 100%; max-width: 22rem; margin-inline: auto; overflow: visible; }
+  .sun { fill: var(--coral); }
+  .orbit { fill: none; stroke: var(--cream); stroke-width: 2; opacity: 0.75; }
+  .thread-1 { stroke: var(--peach); }
+  .thread-2 { stroke: #7fe0b0; }
+  .dot { fill: var(--cream); }
+  .core { fill: var(--ground); }
+  .spin { transform-origin: 240px 200px; animation: spin 80s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+  .seal { width: clamp(5.25rem, 9vw, 7rem); height: auto; aspect-ratio: 1; justify-self: end; }
+  .seal-disc { fill: #a5543f; }
+  .seal text { fill: var(--cream); font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; }
+  .seal .bloom { font-size: 28px; }
+  @media (min-width: 800px) {
+    .feature { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+    .seal { position: absolute; right: 1.25rem; bottom: 1.25rem; }
+  }
 
   .pair { display: grid; gap: 2rem; }
   .pair > div { border-top: 3px solid var(--red); padding-top: 1rem; }

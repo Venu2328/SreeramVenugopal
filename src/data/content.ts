@@ -29,29 +29,37 @@ export const intro = [
 
 export type Venture = {
   name: string;
-  role: string;
+  kicker: string;
   line: string;
   body: string;
   href: string;
   link: string;
+  /** Which line art and colours the card takes. */
+  art: 'tangle' | 'atom';
+  /** Runs around the round seal. */
+  seal: string;
 };
 
 export const ventures: Venture[] = [
   {
     name: 'Neukee',
-    role: 'Developer & CEO',
+    kicker: '001 · Featured · Developer & CEO',
     line: 'Evidence for every upgrade, before it reaches production.',
     body: 'An open-source, local-first scanner that shows what may break in a Node.js or Next.js upgrade. Version 0.1.0 is in development, with early access open.',
     href: 'https://neukee.github.io/',
-    link: 'Visit Neukee',
+    link: 'Visit neukee.github.io',
+    art: 'tangle',
+    seal: 'LOCAL-FIRST · OPEN SOURCE · NEUKEE · ',
   },
   {
     name: 'SciPhyLabs',
-    role: 'Founder',
-    line: 'Physics you can change and watch respond.',
-    body: 'An interactive physics platform with 400+ simulations for JEE, NEET, AP, SAT and CUET. Started in 2023, and the app has passed 1,000 downloads.',
+    kicker: '002 · Founder · Est. 2023',
+    line: 'Physics, rebuilt from scratch.',
+    body: '400+ interactive simulations, chapter notes, formulas and PYQs for Class 11–12, JEE, NEET, CUET, AP and SAT, built for schools.',
     href: 'https://sciphylabs.com',
-    link: 'Visit SciPhyLabs',
+    link: 'Visit sciphylabs.com',
+    art: 'atom',
+    seal: 'PUDUCHERRY · INDIA · EST. 2023 · ',
   },
 ];
 
