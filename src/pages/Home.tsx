@@ -1,6 +1,7 @@
 import { Clip } from '../components/Clip';
 import { VentureCard } from '../components/VentureCard';
 import { Band, Footer, Header, SocialCircles } from '../components/Layout';
+import PandaGuide from '../components/PandaGuide';
 import { achievements, books, intro, name, roles, ventures } from '../data/content';
 import { github } from '../data/github';
 import { videos } from '../data/media';
@@ -38,6 +39,10 @@ export const Home = () => {
                 ))}
               </ul>
               <SocialCircles />
+              <PandaGuide
+                from="bl"
+                lines={["Hi, I'm Sreeram's panda.", "Scroll down and I'll point things out."]}
+              />
             </div>
           </div>
         </Band>
@@ -167,6 +172,7 @@ export const Home = () => {
           <a className="button" href={github.url} target="_blank" rel="me noopener noreferrer">
             Open my GitHub
           </a>
+          <PandaGuide from="br" lines={['Want to talk?']} action={{ label: 'Say hello', href: '#contact' }} />
         </Band>
       </main>
       <Footer />

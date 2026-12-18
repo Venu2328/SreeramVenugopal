@@ -13,6 +13,9 @@
   --muted: #5f5f5f;
   --serif: 'Roboto Serif', Georgia, serif;
   --sans: 'Roboto', system-ui, sans-serif;
+  /* The panda (components/PandaGuide.tsx) takes its colours from the site's. */
+  --pg-accent: var(--red);
+  --pg-ink: var(--ink);
 }
 
 @layer base {
