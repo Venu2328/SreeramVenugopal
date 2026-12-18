@@ -30,7 +30,7 @@ export const videos: Video[] = [
     outlet: 'Youth Parliament · Opposition bench',
     youtubeId: 'mUIMg18RI4U',
     start: 285, // 4:45
-    end: 360, //   6:00
+    end: 325, //   5:25: exactly 40 seconds. Past this it runs into other speakers.
     poster: '/thumbnail-yt1.png',
     note: 'A case argued in front of a hall, unscripted and on the record.',
   },
